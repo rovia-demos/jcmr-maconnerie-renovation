@@ -175,11 +175,14 @@
         <span class="slider__bar" aria-hidden="true"><span></span></span>
         <input class="slider__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Comparer avant et après : corps de ferme">
       </figure>
-      <div class="ba__tabs" role="group" aria-label="Choisir un chantier">
-        <button type="button" class="is-on" data-pair="ferme" data-label="corps de ferme" aria-pressed="true">Corps de ferme<span>abandonné, puis rénové</span></button>
-        <button type="button" data-pair="ouverture" data-label="ouverture vitrée" aria-pressed="false">Ouverture vitrée<span>dans un mur plein</span></button>
-        <button type="button" data-pair="grange" data-label="grange" aria-pressed="false">Grange<span>devenue pièce à vivre</span></button>
-        <button type="button" data-pair="dalle" data-label="dalle béton" aria-pressed="false">Dalle béton<span>sur un sol en terre</span></button>
+      <div class="ba__choix">
+        <p class="ba__autres" id="ba-autres">Voir un autre chantier</p>
+        <div class="ba__tabs" role="group" aria-labelledby="ba-autres">
+          <button type="button" class="is-on" data-pair="ferme" data-label="corps de ferme" aria-pressed="true"><img src="img/ba-ferme-vignette.webp" alt="" width="240" height="180" loading="lazy"><span>Corps de ferme<small>abandonné, puis rénové</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" data-pair="ouverture" data-label="ouverture vitrée" aria-pressed="false"><img src="img/ba-ouverture-vignette.webp" alt="" width="240" height="180" loading="lazy"><span>Ouverture vitrée<small>dans un mur plein</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" data-pair="grange" data-label="grange" aria-pressed="false"><img src="img/ba-grange-vignette.webp" alt="" width="240" height="180" loading="lazy"><span>Grange<small>devenue pièce à vivre</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" data-pair="dalle" data-label="dalle béton" aria-pressed="false"><img src="img/ba-dalle-vignette.webp" alt="" width="240" height="180" loading="lazy"><span>Dalle béton<small>sur un sol en terre</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
       </div>
     </div>
   </div>
@@ -226,6 +229,14 @@
         <button type="button" class="pierre__btn" data-full="img/reel-mur-terre-apres-720.webp" aria-label="Agrandir la photo : mur en terre à Rennes, après"><img src="img/reel-mur-terre-apres-720.webp" alt="Le même pignon enduit, échafaudage encore en place" width="720" height="845" loading="lazy"></button>
         <figcaption><b>Rennes, après.</b></figcaption>
       </figure>
+      <figure class="pierre pierre--large pierre--plus reveal">
+        <button type="button" class="pierre__btn" data-full="img/reel-mur-avant-1200.webp" aria-label="Agrandir la photo : mur en pierre, avant"><img src="img/reel-mur-avant-640.webp" srcset="img/reel-mur-avant-640.webp 640w, img/reel-mur-avant-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" alt="Mur en pierre ancien avant travaux, enduits abîmés" width="1200" height="792" loading="lazy"></button>
+        <figcaption><b>Mur en pierre, avant.</b> Anciens enduits abîmés.</figcaption>
+      </figure>
+      <figure class="pierre pierre--large pierre--plus reveal">
+        <button type="button" class="pierre__btn" data-full="img/reel-mur-apres-1200.webp" aria-label="Agrandir la photo : mur en pierre, après"><img src="img/reel-mur-apres-640.webp" srcset="img/reel-mur-apres-640.webp 640w, img/reel-mur-apres-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" alt="Le même mur terminé, enduit à la chaux lissé" width="1200" height="792" loading="lazy"></button>
+        <figcaption><b>Le même mur, après.</b> Enduit à la chaux.</figcaption>
+      </figure>
     </div>
     <button type="button" class="btn btn--line chantiers__plus" id="voir-tout">Voir toutes les réalisations</button>
   </div>
@@ -240,36 +251,36 @@
   </blockquote>
 </section>
 
+<!-- EXEMPLE – à remplacer : les 4 photos des étapes sont des photos d'illustration -->
 <section class="etapes" id="methode" aria-labelledby="t-etapes">
   <div class="wrap">
     <h2 id="t-etapes" class="reveal">Votre chantier en 4&nbsp;étapes</h2>
     <ol class="frise" id="frise">
       <li class="frise__pas">
-        <img src="img/etape-1-640.webp" srcset="img/etape-1-640.webp 640w, img/etape-1-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 80vw" alt="Mur en pierre ancien avant travaux, enduits abîmés" width="1200" height="792" loading="lazy">
+        <img src="img/etape-1-640.webp" srcset="img/etape-1-640.webp 640w, img/etape-1-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 80vw" alt="Un maçon prend des notes et des mesures devant une maison en pierre à rénover" width="1200" height="800" loading="lazy">
         <span class="frise__num" aria-hidden="true">1</span>
         <h3>Visite et devis</h3>
         <p>Nous venons voir les lieux, nous écoutons votre projet et nous vous remettons un devis gratuit.</p>
       </li>
       <li class="frise__pas">
-        <img src="img/etape-2-640.webp" srcset="img/etape-2-640.webp 640w, img/etape-2-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 80vw" alt="Le même mur une fois les anciens enduits déposés, pierres à nu" width="1200" height="792" loading="lazy">
+        <img src="img/etape-2-640.webp" srcset="img/etape-2-640.webp 640w, img/etape-2-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 80vw" alt="Échafaudage monté sur la façade, sacs de chaux, sable et bétonnière prêts dans la cour" width="1200" height="800" loading="lazy">
         <span class="frise__num" aria-hidden="true">2</span>
         <h3>Préparation</h3>
         <p>Protection des lieux, dépose de l’existant, approvisionnement&nbsp;: le chantier démarre sur des bases saines.</p>
       </li>
       <li class="frise__pas">
-        <img src="img/etape-3-640.webp" srcset="img/etape-3-640.webp 640w, img/etape-3-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 80vw" alt="Le même mur recouvert d’une première couche de chaux" width="1200" height="792" loading="lazy">
+        <img src="img/etape-3-640.webp" srcset="img/etape-3-640.webp 640w, img/etape-3-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 80vw" alt="Un maçon rejointoie un mur en pierre à la chaux depuis l’échafaudage" width="1200" height="800" loading="lazy">
         <span class="frise__num" aria-hidden="true">3</span>
         <h3>Chantier</h3>
         <p>Nous réalisons les travaux avec les matériaux adaptés à votre maison et nous vous tenons informés.</p>
       </li>
       <li class="frise__pas">
-        <img src="img/etape-4-640.webp" srcset="img/etape-4-640.webp 640w, img/etape-4-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 80vw" alt="Le même mur terminé, enduit à la chaux lissé" width="1200" height="792" loading="lazy">
+        <img src="img/etape-4-640.webp" srcset="img/etape-4-640.webp 640w, img/etape-4-1200.webp 1200w" sizes="(min-width: 900px) 22vw, 80vw" alt="Le maçon et le propriétaire regardent la façade en pierre terminée" width="1200" height="800" loading="lazy">
         <span class="frise__num" aria-hidden="true">4</span>
         <h3>Réception</h3>
         <p>Nous faisons le tour ensemble. Le chantier est nettoyé, vous profitez du résultat.</p>
       </li>
     </ol>
-    <p class="etapes__legende reveal">En images&nbsp;: un même mur en pierre sur l’un de nos chantiers, du premier jour à l’enduit à la chaux.</p>
   </div>
 </section>
 

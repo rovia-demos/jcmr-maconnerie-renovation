@@ -107,9 +107,9 @@ a, button, select, label { touch-action: manipulation; }
 .metiers__media { position: sticky; top: calc(var(--haut) + 4 * var(--vh, 1vh)); height: calc(92 * var(--vh, 1vh) - var(--haut)); min-height: 380px; overflow: hidden; background: var(--chaux-2); }
 .metiers__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 0.8s var(--doux), transform 1.4s var(--doux); }
 .metiers__media img.is-on { opacity: 1; transform: none; }
-.metier { padding-block: calc(17 * var(--vh, 1vh)); }
-.metier + .metier { border-top: 1px solid var(--granit); }
-.metier:first-child { padding-top: calc(6 * var(--vh, 1vh)); }
+/* chaque bloc occupe la hauteur de la photo : on a le temps de lire avant que la photo change */
+.metier { min-height: calc(92 * var(--vh, 1vh) - var(--haut)); display: flex; flex-direction: column; justify-content: center; padding-block: 40px; }
+.metiers__list { padding-bottom: calc(22 * var(--vh, 1vh)); }
 .metier__img { display: none; }
 .metier h3 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.1; }
 .metier p { margin-top: 0.9em; max-width: 31em; color: var(--granit-texte); font-size: 1.1rem; }
@@ -120,9 +120,11 @@ a, button, select, label { touch-action: manipulation; }
 /* ---------- Avant / après : le seul bloc sombre de la page ---------- */
 .ba { background: var(--ardoise); color: var(--chaux); padding-block: var(--bloc); }
 .ba__lead { margin-top: 0.8em; color: #c5cacf; }
-.ba__stage { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: clamp(20px, 3vw, 44px); margin-top: clamp(28px, 4vw, 52px); align-items: start; }
+.ba__stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(20px, 3vw, 44px); margin-top: clamp(28px, 4vw, 52px); align-items: start; }
 .slider { position: relative; margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--ardoise-2); --pos: 50%; user-select: none; }
-.slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity 0.3s; }
+.slider.is-attente img, .slider.is-attente .slider__bar, .slider.is-attente .slider__tag { opacity: 0; }
+.slider__bar, .slider__tag { transition: opacity 0.3s; }
 .slider__avant { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .slider__tag { position: absolute; top: 14px; padding: 5px 11px; background: rgba(20, 26, 32, 0.78); color: #fff; font-size: 0.82rem; font-weight: 600; }
 .slider__tag--avant { left: 14px; }
@@ -134,11 +136,18 @@ a, button, select, label { touch-action: manipulation; }
 .slider__bar span::after { right: 11px; transform: translateY(-50%) rotate(135deg); }
 .slider__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .slider:has(.slider__range:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
-.ba__tabs { display: grid; gap: 0; }
-.ba__tabs button { text-align: left; background: none; border: 0; border-left: 3px solid var(--ardoise-2); padding: 14px 0 14px 18px; font-family: var(--titre); font-size: 1.2rem; line-height: 1.2; color: #aeb5bb; cursor: pointer; transition: color 0.25s, border-color 0.25s; }
-.ba__tabs button span { display: block; margin-top: 3px; font-family: var(--texte); font-size: 0.9rem; }
-.ba__tabs button:hover { color: #fff; }
-.ba__tabs button.is-on { color: #fff; border-left-color: #d98c97; }
+.ba__autres { font-family: var(--titre); font-size: 1.25rem; color: #fff; margin-bottom: 14px; }
+.ba__tabs { display: grid; gap: 10px; }
+.ba__tabs button { display: grid; grid-template-columns: 84px 1fr 18px; align-items: center; gap: 14px; text-align: left; background: var(--ardoise-2); border: 1px solid rgba(255, 255, 255, 0.16); padding: 8px 12px 8px 8px; font-family: var(--titre); font-size: 1.08rem; line-height: 1.2; color: #d5d9dd; cursor: pointer; transition: color 0.25s, border-color 0.25s, background 0.25s; }
+.ba__tabs button img { width: 84px; height: 63px; object-fit: cover; opacity: 0.8; transition: opacity 0.25s; }
+.ba__tabs button small { display: block; margin-top: 3px; font-family: var(--texte); font-size: 0.86rem; color: #aeb5bb; }
+.ba__tabs button .ico { width: 18px; height: 18px; opacity: 0.55; transition: transform 0.25s var(--doux), opacity 0.25s; }
+.ba__tabs button:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+.ba__tabs button:hover img { opacity: 1; }
+.ba__tabs button:hover .ico { transform: translateX(3px); opacity: 1; }
+.ba__tabs button.is-on { color: #fff; background: #3a4651; border-color: #d98c97; box-shadow: inset 3px 0 0 #d98c97; }
+.ba__tabs button.is-on img { opacity: 1; }
+.ba__tabs button.is-on .ico { visibility: hidden; }
 .ba__tabs button:focus-visible { outline-color: #fff; }
 
 /* ---------- Réalisations : un appareil de pierres, sans trou ---------- */
@@ -189,7 +198,6 @@ a, button, select, label { touch-action: manipulation; }
 .frise__pas h3 { margin-top: 18px; font-size: 1.45rem; }
 .frise__pas p { margin-top: 0.5em; color: var(--granit-texte); max-width: 19em; }
 .frise__pas.is-in .frise__num { background: var(--bordeaux); border-color: var(--bordeaux); color: #fff; }
-.etapes__legende { margin-top: clamp(28px, 4vw, 48px); font-style: italic; color: var(--granit-texte); }
 
 /* ---------- Le maçon ---------- */
 .macon { padding-block: var(--bloc); }
@@ -309,14 +317,17 @@ a, button, select, label { touch-action: manipulation; }
   .manifeste__faits { grid-template-columns: 1fr; gap: 18px; }
   .metiers__grid { grid-template-columns: 1fr; }
   .metiers__media { display: none; }
-  .metier, .metier:first-child { padding-block: 34px; }
+  .metier { min-height: 0; display: block; padding-block: 34px; }
   .metier:first-child { padding-top: 0; }
-  .metier + .metier { border-top: 0; }
+  .metiers__list { padding-bottom: 0; }
   .metier__img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 22px; }
   .ba__stage { grid-template-columns: 1fr; }
   .slider { aspect-ratio: 4 / 3; }
-  .ba__tabs { grid-template-columns: 1fr 1fr; gap: 4px 14px; }
-  .ba__tabs button { font-size: 1.05rem; padding: 10px 0 10px 12px; }
+  .ba__autres { margin-bottom: 10px; }
+  .ba__tabs { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ba__tabs button { grid-template-columns: 56px 1fr; gap: 10px; font-size: 0.98rem; padding: 6px 8px 6px 6px; }
+  .ba__tabs button img { width: 56px; height: 42px; }
+  .ba__tabs button .ico { display: none; }
   .chantiers h2, .chantiers__lead { margin-left: 0; }
   .appareil { --cols: 2; }
   .pierre--plus-mobile { display: none; }
@@ -369,12 +380,12 @@ a, button, select, label { touch-action: manipulation; }
 }
 @media (max-width: 520px) {
   .pied__grid { grid-template-columns: 1fr; }
-  .ba__tabs button span { display: none; }
+  .ba__tabs button small { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero__media img { animation: none; }
   .js .reveal, .js .hero__body > * { opacity: 1; transform: none; transition: none; animation: none; }
-  .metiers__media img, .pierre__btn img, .frise__num, .frise__num::after, .barre { transition: none; }
+  .metiers__media img, .slider img, .slider__bar, .slider__tag, .pierre__btn img, .frise__num, .frise__num::after, .barre { transition: none; }
 }

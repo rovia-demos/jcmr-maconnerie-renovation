@@ -38,17 +38,15 @@
     if (doc.readyState === "complete") lancer(); else addEventListener("load", lancer);
   }
 
-  // Savoir-faire : la photo change quand un nouveau bloc arrive au milieu de l'écran
-  var pancartes = $$(".metiers__media img");
+  // Savoir-faire : la photo change seulement quand le titre du bloc suivant est monté vers le milieu de l'écran
+  var pancartes = $$(".metiers__media img"), titres = $$(".metier h3"), passes = [];
   if (hasIO && pancartes.length) {
     var milieu = new IntersectionObserver(function (entrees) {
-      entrees.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var n = +e.target.dataset.metier;
-        pancartes.forEach(function (img, i) { img.classList.toggle("is-on", i === n); });
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    $$(".metier").forEach(function (m) { milieu.observe(m); });
+      entrees.forEach(function (e) { passes[titres.indexOf(e.target)] = e.isIntersecting || e.boundingClientRect.top < 0; });
+      var n = Math.max(0, passes.lastIndexOf(true));
+      pancartes.forEach(function (img, i) { img.classList.toggle("is-on", i === n); });
+    }, { rootMargin: "0px 0px -42% 0px" });
+    titres.forEach(function (t) { milieu.observe(t); });
   }
 
   // Avant / après
@@ -83,19 +81,56 @@
       }, { threshold: 0.6 });
       invite.observe(slider);
     }
-    var source = function (img, pair, etat) {
-      var base = "img/ba-" + pair + "-" + etat;
-      img.srcset = base + "-900.webp 900w, " + base + "-1600.webp 1600w";
-      img.src = base + "-1600.webp";
+    // Les deux photos d'une paire sont chargées à l'avance et affichées ensemble, jamais l'une après l'autre
+    var jeu = function (pair, etat) { var base = "img/ba-" + pair + "-" + etat; return base + "-900.webp 900w, " + base + "-1600.webp 1600w"; };
+    var prete = function (img) {
+      var fini = new Promise(function (ok) { if (img.complete) ok(); else img.onload = img.onerror = ok; });
+      return fini.then(function () { return img.decode ? img.decode().catch(function () {}) : null; });
     };
-    $$(".ba__tabs button").forEach(function (b) {
+    var paires = {};
+    var charger = function (pair) {
+      if (!paires[pair]) paires[pair] = Promise.all(["avant", "apres"].map(function (etat) {
+        var im = new Image();
+        im.sizes = avant.sizes; im.srcset = jeu(pair, etat); im.src = "img/ba-" + pair + "-" + etat + "-1600.webp";
+        return prete(im).then(function () { return im.currentSrc || im.src; });
+      }));
+      return paires[pair];
+    };
+    var onglets = $$(".ba__tabs button");
+    slider.classList.add("is-attente");
+    var montrer = function () {
+      avant.loading = apres.loading = "eager";
+      Promise.all([prete(avant), prete(apres)]).then(function () {
+        slider.classList.remove("is-attente");
+        onglets.reduce(function (suite, b) { return suite.then(function () { return charger(b.dataset.pair); }); }, Promise.resolve());
+      });
+    };
+    if (hasIO) {
+      var proche = new IntersectionObserver(function (entrees) {
+        if (!entrees[0].isIntersecting) return;
+        proche.disconnect(); montrer();
+      }, { rootMargin: "200% 0px" });
+      proche.observe(slider);
+    } else montrer();
+    var demande = 0;
+    onglets.forEach(function (b) {
       b.addEventListener("click", function () {
-        var pair = b.dataset.pair;
-        $$(".ba__tabs button").forEach(function (x) { var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on); });
-        source(avant, pair, "avant"); source(apres, pair, "apres");
-        avant.alt = "Avant : " + alts[pair][0]; apres.alt = "Après : " + alts[pair][1];
-        range.setAttribute("aria-label", "Comparer avant et après : " + b.dataset.label);
-        range.value = 50; poser();
+        var pair = b.dataset.pair, moi = ++demande;
+        if (b.classList.contains("is-on")) return;
+        onglets.forEach(function (x) { var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on); });
+        touche = true;
+        slider.classList.add("is-attente");
+        var fondu = new Promise(function (ok) { setTimeout(ok, calme ? 0 : 300); });
+        Promise.all([charger(pair), fondu]).then(function (r) {
+          if (moi !== demande) return;
+          [avant, apres].forEach(function (img, i) { img.removeAttribute("srcset"); img.src = r[0][i]; });
+          avant.alt = "Avant : " + alts[pair][0]; apres.alt = "Après : " + alts[pair][1];
+          range.setAttribute("aria-label", "Comparer avant et après : " + b.dataset.label);
+          range.value = 50; poser();
+          return Promise.all([prete(avant), prete(apres)]).then(function () {
+            if (moi === demande) slider.classList.remove("is-attente");
+          });
+        });
       });
     });
   }
