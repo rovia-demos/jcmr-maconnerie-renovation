@@ -207,6 +207,11 @@ a, button, select, label { touch-action: manipulation; }
 
 /* ---------- Avis ---------- */
 .avis { padding-block: var(--bloc); background: var(--chaux-2); }
+.avis__tete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; }
+.avis__note { display: flex; align-items: center; gap: 16px; color: var(--granit-texte); font-size: 0.98rem; }
+.avis__note strong { font-family: var(--titre); font-weight: 400; font-size: clamp(3.2rem, 6vw, 5.2rem); line-height: 0.9; color: var(--ardoise); }
+.avis__note > span { display: grid; gap: 6px; }
+.avis__note .stars svg { width: 18px; height: 18px; fill: #b8860b; }
 .avis__grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 96px); margin-top: clamp(32px, 5vw, 64px); align-items: start; }
 .avis figure { margin: 0; }
 .avis blockquote { margin: 0; }

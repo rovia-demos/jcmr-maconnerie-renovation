@@ -18,6 +18,7 @@ Pages non indexées (`noindex` + `robots.txt`).
 - Le proverbe « C'est au pied du mur qu'on voit le maçon » : il figure sur son site actuel
 - Secteurs cités sur son site actuel : Rennes, Saint-Malo, Dinan, Combourg, Fougères, Vitré
 - Photos de ses chantiers (fiche Google, page Facebook, site actuel) : tous les fichiers `img/reel-*` (galerie « Sur nos chantiers », camion) et `img/etape-*` (les 4 étapes : un même mur, du début à la fin)
+- Les deux photos de la cheminée de Dinan (`img/reel-cheminee-*`) ont été retouchées pour la netteté et la lumière, et le matériel au premier plan a été retiré : à remplacer par ses photos d'origine en bonne qualité s'il les a
 
 ## EXEMPLE – à remplacer
 
