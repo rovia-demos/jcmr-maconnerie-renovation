@@ -71,6 +71,9 @@ a, button, select, label { touch-action: manipulation; }
 .hero__media { position: absolute; inset: 0; }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; animation: derive 28s ease-in-out infinite alternate; transform-origin: 60% 55%; }
 @keyframes derive { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes derive-m { from { transform: scale(1.22); } to { transform: scale(1.32); } }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: 0; transition: opacity 1.4s var(--doux); }
+.hero__video.is-on { opacity: 1; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 26, 32, 0.86) 0%, rgba(20, 26, 32, 0.5) 34%, rgba(20, 26, 32, 0) 66%), linear-gradient(to right, rgba(20, 26, 32, 0.4), rgba(20, 26, 32, 0) 60%); pointer-events: none; }
 .hero__body { position: relative; z-index: 1; width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; padding-block: clamp(32px, 6vw, 72px); }
 .hero__note { display: inline-flex; align-items: center; gap: 0.6em; font-size: 0.92rem; font-weight: 600; margin-bottom: 1.1em; }
@@ -100,11 +103,11 @@ a, button, select, label { touch-action: manipulation; }
 
 /* ---------- Savoir-faire : la pancarte change pendant le défilement ---------- */
 .metiers { padding-bottom: var(--bloc); }
-.metiers__grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 100px); margin-top: clamp(28px, 4vw, 56px); align-items: start; }
-.metiers__media { position: sticky; top: calc(var(--haut) + 5 * var(--vh, 1vh)); height: calc(80 * var(--vh, 1vh) - var(--haut)); min-height: 380px; overflow: hidden; background: var(--chaux-2); }
+.metiers__grid { display: grid; grid-template-columns: 11fr 10fr; gap: clamp(32px, 6vw, 100px); margin-top: clamp(28px, 4vw, 56px); align-items: start; }
+.metiers__media { position: sticky; top: calc(var(--haut) + 4 * var(--vh, 1vh)); height: calc(92 * var(--vh, 1vh) - var(--haut)); min-height: 380px; overflow: hidden; background: var(--chaux-2); }
 .metiers__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 0.8s var(--doux), transform 1.4s var(--doux); }
 .metiers__media img.is-on { opacity: 1; transform: none; }
-.metier { padding-block: calc(13 * var(--vh, 1vh)); }
+.metier { padding-block: calc(17 * var(--vh, 1vh)); }
 .metier + .metier { border-top: 1px solid var(--granit); }
 .metier:first-child { padding-top: calc(6 * var(--vh, 1vh)); }
 .metier__img { display: none; }
@@ -346,8 +349,10 @@ a, button, select, label { touch-action: manipulation; }
   .barre__devis { background: var(--bordeaux); }
 }
 @media (max-width: 767px) {
-  .hero__media img { object-position: 50% 50%; }
-  .hero::after { background: linear-gradient(to top, rgba(20, 26, 32, 0.9) 0%, rgba(20, 26, 32, 0.62) 46%, rgba(20, 26, 32, 0) 86%); }
+  /* téléphone : la maison en haut, le texte sur l'ardoise en bas */
+  .hero__media { bottom: 32%; }
+  .hero__media img { object-position: 50% 36%; transform-origin: 58% 38%; transform: scale(1.22); animation-name: derive-m; }
+  .hero::after { background: linear-gradient(to top, var(--ardoise) 0%, var(--ardoise) 33%, rgba(35, 43, 51, 0.6) 50%, rgba(35, 43, 51, 0) 70%); }
   .hero h1 { font-size: clamp(2.05rem, 9vw, 2.7rem); }
   .hero__cta .btn { width: 100%; }
   .top__tel span { display: none; }

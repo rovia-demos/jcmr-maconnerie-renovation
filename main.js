@@ -26,6 +26,18 @@
     blocs.forEach(function (b) { b.classList.add("is-in"); });
   }
 
+  // Vidéo du premier écran : ordinateur seulement, après le chargement, jamais si les animations sont réduites
+  var film = $(".hero__video");
+  var calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (film && !calme && matchMedia("(min-width: 768px)").matches) {
+    var lancer = function () {
+      film.addEventListener("playing", function () { film.classList.add("is-on"); }, { once: true });
+      film.src = film.dataset.src;
+      var p = film.play(); if (p && p.catch) p.catch(function () {});
+    };
+    if (doc.readyState === "complete") lancer(); else addEventListener("load", lancer);
+  }
+
   // Savoir-faire : la photo change quand un nouveau bloc arrive au milieu de l'écran
   var pancartes = $$(".metiers__media img");
   if (hasIO && pancartes.length) {
@@ -51,7 +63,26 @@
       dalle: ["le sol en terre battue", "la dalle béton terminée"]
     };
     var poser = function () { slider.style.setProperty("--pos", range.value + "%"); };
-    range.addEventListener("input", poser);
+    var touche = false;
+    range.addEventListener("input", function () { touche = true; poser(); });
+    // à l'arrivée du bloc, le curseur fait un aller-retour pour montrer qu'il se déplace
+    if (hasIO && !calme) {
+      var invite = new IntersectionObserver(function (entrees) {
+        if (!entrees[0].isIntersecting) return;
+        invite.disconnect();
+        var debut = null, duree = 1700;
+        var pas = function (t) {
+          if (touche) return;
+          if (debut === null) debut = t;
+          var k = Math.min(1, (t - debut) / duree);
+          range.value = 50 - 26 * Math.sin(k * Math.PI) * (1 - 0.35 * k);
+          poser();
+          if (k < 1) requestAnimationFrame(pas);
+        };
+        setTimeout(function () { requestAnimationFrame(pas); }, 500);
+      }, { threshold: 0.6 });
+      invite.observe(slider);
+    }
     var source = function (img, pair, etat) {
       var base = "img/ba-" + pair + "-" + etat;
       img.srcset = base + "-900.webp 900w, " + base + "-1600.webp 1600w";

@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" media="(min-width: 768px)" href="img/hero-1920.webp" imagesrcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w, img/hero-2560.webp 2560w" imagesizes="100vw">
+<link rel="preload" as="image" media="(min-width: 768px)" href="img/hero-1920.webp" imagesrcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" imagesizes="100vw">
 <link rel="preload" as="image" media="(max-width: 767px)" href="img/hero-m-828.webp" imagesrcset="img/hero-m-828.webp 828w, img/hero-m-1242.webp 1242w" imagesizes="100vw">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
@@ -78,8 +78,9 @@
 <section class="hero" id="accueil" aria-labelledby="h1">
   <picture class="hero__media">
     <source media="(max-width: 767px)" srcset="img/hero-m-828.webp 828w, img/hero-m-1242.webp 1242w" sizes="100vw">
-    <img src="img/hero-1920.webp" srcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w, img/hero-2560.webp 2560w" sizes="100vw" alt="Longère bretonne en pierre rénovée, avec une grande ouverture vitrée, en fin de journée" width="2560" height="1440" fetchpriority="high">
+    <img src="img/hero-1920.webp" srcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" sizes="100vw" alt="Longère bretonne en pierre rénovée, avec une grande ouverture vitrée, en fin de journée" width="1920" height="1080" fetchpriority="high">
   </picture>
+  <video class="hero__video" data-src="media/hero.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="hero__body">
     <p class="hero__note">
       <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>

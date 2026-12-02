@@ -21,7 +21,7 @@ Pages non indexées (`noindex` + `robots.txt`).
 
 ## EXEMPLE – à remplacer
 
-- Photo du hero : `img/hero-*.webp`, `img/hero-m-*.webp`, `og-image.jpg`
+- Photo et vidéo du hero : `img/hero-*.webp`, `img/hero-m-*.webp`, `media/hero.mp4`, `og-image.jpg`
 - Les 3 photos de la section « Ce que nous faisons le mieux » : `img/metier-1`, `metier-2`, `metier-3`
 - Les 4 paires avant / après du curseur : `img/ba-ferme-*`, `ba-ouverture-*`, `ba-grange-*`, `ba-dalle-*`
 - Photo de fond du proverbe : `img/mur-*`
